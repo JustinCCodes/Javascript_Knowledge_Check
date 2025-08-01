@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-key="pageTitle">Modern JavaScript Knowledge Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Fira+Code&display=swap");
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #111827;
+        color: #d1d5db;
+        opacity: 0;
+        animation: fadeIn 0.5s ease-in-out forwards;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      nav.toc {
+        position: fixed;
+        top: 8rem;
+        left: 2rem;
+        width: 150px;
+        display: none;
+      }
+      @media (min-width: 1280px) {
+        nav.toc {
+          display: block;
+        }
+      }
+      nav.toc a {
+        padding: 0.5rem 1rem;
+        border-radius: 0.375rem;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+      nav.toc a:hover {
+        background-color: #1f2937;
+        text-decoration: none;
+        transform: translateX(5px);
+      }
+
+      .collapsible-header {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        background-color: #1f2937;
+        border: 1px solid #374151;
+        border-radius: 0.5rem;
+        transition: background-color 0.2s ease-in-out,
+          border-radius 0.2s ease-in-out, transform 0.2s ease-in-out;
+      }
+      .collapsible-header:hover {
+        background-color: #374151;
+        transform: scale(1.01);
+      }
+      .collapsible-header.expanded {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        border-bottom: none;
+      }
+      .collapsible-content {
+        background-color: #1f2937;
+        padding: 1.5rem;
+        border: 1px solid #374151;
+        border-top: none;
+        border-bottom-left-radius: 0.5rem;
+        border-bottom-right-radius: 0.5rem;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out,
+          padding 0.4s ease-in-out;
+        max-height: 0;
+        opacity: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+      .collapsible-content.show {
+        max-height: 4000px;
+        opacity: 1;
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+      }
+      .arrow-icon {
+        transition: transform 0.3s ease-in-out;
+      }
+      .arrow-icon.rotate {
+        transform: rotate(90deg);
+      }
+
+      pre {
+        background-color: #111827;
+        color: #e5e7eb;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid #374151;
+        overflow-x: auto;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        position: relative;
+      }
+      code {
+        font-family: "Fira Code", "Cascadia Code", "Consolas", monospace;
+      }
+      :not(pre) > code {
+        background-color: #374151;
+        color: #93c5fd;
+        padding: 0.2em 0.4em;
+        border-radius: 0.25rem;
+        font-size: 0.875em;
+      }
+
+      pre button {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        background-color: #374151;
+        color: #d1d5db;
+        font-size: 0.75rem;
+        border: 1px solid #4b5563;
+        border-radius: 0.375rem;
+        padding: 0.25rem 0.5rem;
+        cursor: pointer;
+        opacity: 0.5;
+        transition: opacity 0.2s ease, background-color 0.2s ease;
+      }
+      pre:hover button {
+        opacity: 1;
+      }
+      pre button:hover {
+        background-color: #4b5563;
+      }
+
+      a {
+        color: #60a5fa;
+        text-decoration: none;
+        transition: color 0.2s ease-in-out;
+      }
+      a:hover {
+        color: #93c5fd;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen flex flex-col items-center py-8 px-4 sm:px-6 lg:px-8"
+  >
+    <div class="max-w-4xl w-full flex justify-end mb-4">
+      <button
+        id="lang-en"
+        class="px-4 py-2 mr-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
+      >
+        English
+      </button>
+      <button
+        id="lang-de"
+        class="px-4 py-2 rounded-md bg-gray-600 text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50"
+      >
+        Deutsch
+      </button>
+    </div>
+
+    <nav class="toc text-blue-400 text-sm space-y-2">
+      <h3 class="font-bold text-gray-100 px-4" data-key="tocTitle">Topics</h3>
+      <a href="#basics" class="block hover:underline" data-key="tocBasics"
+        >🧠 Basics</a
+      >
+      <a href="#variables" class="block hover:underline" data-key="tocVariables"
+        >🧮 Variables</a
+      >
+      <a
+        href="#control-flow"
+        class="block hover:underline"
+        data-key="tocControlFlow"
+        >🧭 Control Flow</a
+      >
+      <a href="#functions" class="block hover:underline" data-key="tocFunctions"
+        >🛠️ Functions</a
+      >
+      <a href="#browser" class="block hover:underline" data-key="tocBrowser"
+        >🧱 Browser</a
+      >
+      <a
+        href="#mental-models"
+        class="block hover:underline"
+        data-key="tocMentalModels"
+        >💡 Mental Models</a
+      >
+    </nav>
+
+    <div class="max-w-4xl w-full p-8 rounded-xl mb-8 text-center">
+      <h1 class="text-4xl font-bold text-blue-400 mb-4" data-key="mainTitle">
+        Modern JavaScript Knowledge Hub
+      </h1>
+      <p
+        class="text-lg text-gray-300 mb-6"
+        data-key="mainDescription"
+        data-type="html"
+      >
+        A curated guide to essential JavaScript concepts. Click on each section
+        to expand and learn more.
+      </p>
+      <p class="disclaimer" data-key="disclaimer">
+        Make sure to read the Important disclaimer in the Readme.txt.
+      </p>
+    </div>
+
+    <div class="max-w-4xl w-full space-y-6">
+      <div id="basics" class="collapsible-container">
+        <div class="collapsible-header" data-target="basics-content">
+          <h2
+            class="text-2xl font-semibold text-gray-100"
+            data-key="basicsHeader"
+          >
+            🧠 The Basics
+          </h2>
+          <span class="arrow-icon text-gray-400 text-2xl">►</span>
+        </div>
+        <div id="basics-content" class="collapsible-content">
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="whatIsJS"
+          >
+            What is JavaScript?
+          </h3>
+          <p class="mb-4" data-key="whatIsJSDesc" data-type="html">
+            JavaScript (JS) is a
+            <strong
+              >lightweight, single-threaded, just-in-time compiled programming
+              language</strong
+            >
+            with first-class functions. Being single-threaded means it executes
+            one command at a time. This can lead to "blocking" if an operation
+            takes too long. To prevent this, environments like browsers and
+            Node.js use an <strong>event loop</strong> to handle asynchronous
+            tasks (like fetching data, timers, or user interactions) in a
+            non-blocking way, pushing them to a queue to be processed when the
+            main thread is free.
+          </p>
+          <pre><code>console.log("Start");
+setTimeout(() => console.log("Inside Timeout (after 0ms)"), 0);
+console.log("End");
+</code></pre>
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="whereItRuns"
+          >
+            Where it Runs:
+          </h3>
+          <ul class="list-disc list-inside mb-4 pl-4 space-y-2">
+            <li data-key="runsBrowser" data-type="html">
+              <strong>Browser:</strong> The original and most common
+              environment. JS engines like Chrome's V8 or Firefox's SpiderMonkey
+              execute code to make web pages interactive and dynamic. The
+              browser provides APIs (e.g., DOM, Fetch API, Timers) that
+              JavaScript interacts with.
+            </li>
+            <li data-key="runsServer" data-type="html">
+              <strong>Server:</strong> <strong>Node.js</strong> allows
+              JavaScript to run on the server, enabling full-stack development
+              and backend services. It uses the same V8 engine as Chrome.
+            </li>
+            <li data-key="runsDesktop" data-type="html">
+              <strong>Desktop Apps:</strong> Frameworks like
+              <strong>Electron</strong> and <strong>Tauri</strong> use web
+              technologies (HTML, CSS, JS) to build cross-platform desktop
+              applications, essentially embedding a browser engine.
+            </li>
+            <li data-key="runsMobile" data-type="html">
+              <strong>Mobile Apps:</strong> Frameworks like
+              <strong>React Native</strong> allow you to build native mobile
+              applications for iOS and Android using JavaScript, translating JS
+              components into native UI elements.
+            </li>
+          </ul>
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="es6Plus"
+            data-type="html"
+          >
+            ES6+ (Modern JavaScript):
+          </h3>
+          <p class="mb-4" data-key="es6PlusDesc" data-type="html">
+            <strong>ECMAScript (ES)</strong> is the standard that JavaScript is
+            based on. <strong>ES6 (ES2015)</strong> was a monumental update that
+            introduced many modern syntax features and functionalities,
+            significantly improving readability and developer experience. Key
+            additions include <code>let</code>/<code>const</code> for better
+            variable scoping, arrow functions for concise syntax, classes for
+            object-oriented programming, template literals, destructuring, and
+            modules. Newer additions like
+            <code>optional chaining (?.)</code> (for safely accessing nested
+            properties) and <code>nullish coalescing (??)</code> (for providing
+            default values only when an expression is `null` or `undefined`)
+            make modern JS code safer, more robust, and cleaner.
+          </p>
+          <pre><code>const user = { profile: { name: 'Alice' } };
+const userName = user.profile?.name;
+console.log(userName);
+
+const defaultValue = null;
+const result = defaultValue ?? 'Fallback';
+console.log(result);</code></pre>
+          <div class="mt-6 pt-4 border-t border-gray-700">
+            <h4
+              class="text-lg font-semibold text-gray-300 mb-2"
+              data-key="helpfulVideos"
+            >
+              Helpful Videos (Under 20 Mins, 2023+):
+            </h4>
+            <ul class="list-disc list-inside pl-4 space-y-2">
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=Rrf1-94o2eU"
+                  target="_blank"
+                  >JavaScript in 15 Minutes | A Beginner's Guide (2024)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=s_g6A7sOaR8"
+                  target="_blank"
+                  >Tailwind CSS in 15 Minutes | Crash Course (2024)</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="variables" class="collapsible-container">
+        <div class="collapsible-header" data-target="variables-data-content">
+          <h2
+            class="text-2xl font-semibold text-gray-100"
+            data-key="variablesHeader"
+          >
+            🧮 Variables & Data Types
+          </h2>
+          <span class="arrow-icon text-gray-400 text-2xl">►</span>
+        </div>
+        <div id="variables-data-content" class="collapsible-content">
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="letConstVar"
+            data-type="html"
+          >
+            <code>let</code> vs <code>const</code> vs <code>var</code>:
+          </h3>
+          <ul class="list-disc list-inside mb-4 pl-4 space-y-2">
+            <li data-key="varDesc" data-type="html">
+              <strong><code>var</code>:</strong> Function-scoped. Variables
+              declared with `var` are hoisted to the top of their function or
+              global scope, which can lead to unexpected behavior and bugs. It
+              is highly recommended to avoid `var` in modern JavaScript
+              development.
+            </li>
+            <li data-key="letDesc" data-type="html">
+              <strong><code>let</code>:</strong> Block-scoped
+              (<code>{...}</code>). This means `let` variables are only
+              accessible within the block they are declared in. They can be
+              reassigned (their value can change). Use `let` for variables whose
+              values you expect to change over time within a block of code
+              (e.g., loop counters, mutable state).
+            </li>
+            <li data-key="constDesc" data-type="html">
+              <strong><code>const</code>:</strong> Block-scoped. Variables
+              declared with `const` cannot be reassigned after their initial
+              assignment. This means the *binding* to the value is constant.
+              This should be your default choice for declaring variables, as it
+              promotes immutability and makes your code more predictable and
+              easier to reason about.
+            </li>
+          </ul>
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="primitivesVsObjects"
+          >
+            Primitives vs Objects (Reference Types):
+          </h3>
+          <ul class="list-disc list-inside mb-4 pl-4 space-y-2">
+            <li data-key="primitivesDesc" data-type="html">
+              <strong>Primitives:</strong> These are fundamental, immutable data
+              types passed by <strong>value</strong>. When you assign a
+              primitive to a new variable, a copy of the value is made. Changes
+              to one variable do not affect the other. Examples include
+              <code>string</code>, <code>number</code>, <code>boolean</code>,
+              <code>null</code>, <code>undefined</code>, and
+              <code>symbol</code> (and <code>BigInt</code>).
+            </li>
+            <li data-key="objectsDesc" data-type="html">
+              <strong>Objects:</strong> These are complex, mutable data
+              structures passed by <strong>reference</strong>. When you assign
+              an object to a new variable, you are copying the *reference* (a
+              pointer to the location in memory where the object is stored), not
+              the object itself. Therefore, changes made through one variable
+              will be visible through the other, as they both point to the same
+              underlying object in memory. Examples include Objects
+              <code>{}</code>, Arrays <code>[]</code>, and Functions.
+            </li>
+          </ul>
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="objectsArraysConst"
+            data-type="html"
+          >
+            Objects & Arrays with <code>const</code>:
+          </h3>
+          <p class="mb-2" data-key="objectsArraysConstDesc" data-type="html">
+            A common point of confusion is that you can safely modify the
+            <em>contents</em> (properties or elements) of an object or array
+            declared with <code>const</code>. This is because
+            <code>const</code> prevents reassignment of the variable itself, but
+            it does not prevent mutation of the data *at the memory address the
+            variable points to*. The variable's reference (the pointer to the
+            object/array in memory) doesn't change, only the data within that
+            memory location.
+          </p>
+          <pre><code>const person = { name: "Bob" };
+person.name = "Charlie";
+console.log(person);
+
+const colors = ["red", "green"];
+colors.push("blue");
+console.log(colors);
+</code></pre>
+          <div class="mt-6 pt-4 border-t border-gray-700">
+            <h4
+              class="text-lg font-semibold text-gray-300 mb-2"
+              data-key="helpfulVideos"
+            >
+              Helpful Videos (Under 20 Mins, 2023+):
+            </h4>
+            <ul class="list-disc list-inside pl-4 space-y-2">
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=XgSjoHgy3Rk"
+                  target="_blank"
+                  >JavaScript Variables (var, let, const) in 6 Minutes (2023)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=4u9_kdkvT3Q"
+                  target="_blank"
+                  >Primitive vs. Reference Data Types in JavaScript (2023)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=S0vy_NEBC6E"
+                  target="_blank"
+                  >JavaScript Objects & Arrays for Beginners (2024)</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="control-flow" class="collapsible-container">
+        <div class="collapsible-header" data-target="control-flow-content">
+          <h2
+            class="text-2xl font-semibold text-gray-100"
+            data-key="controlFlowHeader"
+          >
+            🧭 Control Flow
+          </h2>
+          <span class="arrow-icon text-gray-400 text-2xl">►</span>
+        </div>
+        <div id="control-flow-content" class="collapsible-content">
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="equality"
+            data-type="html"
+          >
+            Strict Equality (<code>===</code>) vs Loose Equality
+            (<code>==</code>):
+          </h3>
+          <ul class="list-disc list-inside mb-4 pl-4">
+            <li data-key="looseEquality" data-type="html">
+              <strong><code>==</code> (Loose):</strong> This operator performs
+              <strong>type coercion</strong> before comparison. This means it
+              tries to convert the operands to a common type before checking
+              their values. This can lead to unexpected and hard-to-debug
+              results (e.g., <code>0 == false</code> is <code>true</code>,
+              <code>"5" == 5</code> is <code>true</code>). It is generally
+              advised to avoid `==` in most cases.
+            </li>
+            <li data-key="strictEquality" data-type="html">
+              <strong><code>===</code> (Strict):</strong> This operator compares
+              both the <strong>value and the type</strong> of the operands
+              without performing any type coercion. If the types are different,
+              it immediately returns `false`. This is safer, more predictable,
+              and should be your default choice for comparisons in JavaScript.
+            </li>
+          </ul>
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="conditionals"
+            data-type="html"
+          >
+            Conditionals (<code>if</code>, <code>switch</code>, Ternary):
+          </h3>
+          <ul class="list-disc list-inside mb-4 pl-4">
+            <li data-key="ifElse" data-type="html">
+              <strong><code>if / else if / else</code>:</strong> This is the
+              most versatile conditional statement, ideal for complex,
+              multi-path logic where you need to check a series of conditions
+              sequentially. It allows for flexible expressions and nested
+              conditions.
+            </li>
+            <li data-key="ternaryOp" data-type="html">
+              <strong>Ternary Operator (<code>? :</code>):</strong> A concise
+              one-liner for a simple true/false condition that returns a value.
+              It's often used for inline conditional assignments or rendering,
+              making code more compact. It takes three operands: a condition, an
+              expression to execute if the condition is true, and an expression
+              to execute if it's false (e.g.,
+              <code>condition ? valueIfTrue : valueIfFalse</code>).
+            </li>
+            <li data-key="switchStmt" data-type="html">
+              <strong><code>switch</code> statement:</strong> A clean and
+              efficient alternative to a long chain of `else if` statements when
+              you need to check a single variable or expression against multiple
+              specific, discrete values. Each `case` block should typically end
+              with a `break` to prevent "fall-through" to the next case. The
+              `default` case acts like an `else` block.
+            </li>
+          </ul>
+          <pre><code>const fruit = "banana";
+switch (fruit) {
+  case "apple": console.log("🍎 It's an apple"); break;
+  case "banana": console.log("🍌 It's a banana"); break;
+  default: console.log("🤷‍♂️ Unknown fruit");
+}
+
+const age = 18;
+const canVote = age >= 18 ? "Yes" : "No";
+console.log(`Can vote? ${canVote}`);</code></pre>
+          <div class="mt-6 pt-4 border-t border-gray-700">
+            <h4
+              class="text-lg font-semibold text-gray-300 mb-2"
+              data-key="helpfulVideos"
+            >
+              Helpful Videos (Under 20 Mins, 2023+):
+            </h4>
+            <ul class="list-disc list-inside pl-4 space-y-2">
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=g-s-n1WJp-E"
+                  target="_blank"
+                  >JavaScript Control Flow (If/Else, Switch, Ternary) in 10 Mins
+                  (2024)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=K35Y-d7g_aM"
+                  target="_blank"
+                  >Master JavaScript Loops (for, for...of, while) in 8 Minutes
+                  (2023)</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="functions" class="collapsible-container">
+        <div class="collapsible-header" data-target="functions-methods-content">
+          <h2
+            class="text-2xl font-semibold text-gray-100"
+            data-key="functionsHeader"
+          >
+            🛠️ Functions & Methods
+          </h2>
+          <span class="arrow-icon text-gray-400 text-2xl">►</span>
+        </div>
+        <div id="functions-methods-content" class="collapsible-content">
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="functionTypes"
+            data-type="html"
+          >
+            Function Types & `this` keyword:
+          </h3>
+          <p class="mb-2" data-key="functionTypesDesc" data-type="html">
+            Understanding the `this` keyword is crucial in JavaScript, and its
+            behavior varies depending on how a function is defined and invoked.
+            Regular functions (function declarations or expressions) have their
+            `this` context determined by how they are called. Arrow functions,
+            introduced in ES6, behave differently: they do not have their own
+            `this` context; instead, they lexically inherit `this` from their
+            parent scope at the time they are defined. This makes them
+            predictable in callbacks but generally unsuitable for object methods
+            that need to refer to the object itself or for constructor
+            functions.
+          </p>
+          <pre><code>const obj = {
+  value: 42,
+  regularFunc: function () { console.log(this.value); },
+  arrowFunc: () => { console.log(this.value); }
+};
+obj.regularFunc();
+obj.arrowFunc();
+</code></pre>
+
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="arrayMethods"
+          >
+            Essential Array Methods:
+          </h3>
+          <p class="mb-2" data-key="arrayMethodsDesc" data-type="html">
+            Modern JavaScript provides powerful higher-order array methods that
+            allow for functional programming patterns, making array manipulation
+            concise and readable. These methods don't mutate the original array
+            (except for some like `splice` or `push` when used directly, but the
+            methods below generally return new arrays or values), promoting
+            immutability.
+          </p>
+          <ul class="list-disc list-inside mb-4 pl-4 space-y-2">
+            <li data-key="mapMethod" data-type="html">
+              <strong><code>.map()</code>:</strong> Creates a
+              <strong>new array</strong> by calling a provided function on every
+              element in the original array. It's perfect for transforming each
+              item into a new form without changing the original array's length.
+            </li>
+            <li data-key="filterMethod" data-type="html">
+              <strong><code>.filter()</code>:</strong> Creates a
+              <strong>new array</strong> containing only the elements for which
+              the provided callback function returns `true`. It's used for
+              selecting a subset of elements from an array based on a condition.
+            </li>
+            <li data-key="reduceMethod" data-type="html">
+              <strong><code>.reduce()</code>:</strong> Executes a reducer
+              function (that you provide) on each element of the array,
+              resulting in a single output value. It's incredibly versatile for
+              tasks like summing numbers, flattening arrays, or grouping
+              objects.
+            </li>
+            <li data-key="findMethod" data-type="html">
+              <strong><code>.find()</code>:</strong> Returns the
+              <strong>value of the first element</strong> in the provided array
+              that satisfies the provided testing function. If no elements
+              satisfy the testing function, `undefined` is returned.
+            </li>
+            <li data-key="someEveryMethod" data-type="html">
+              <strong><code>.some()</code> / <code>.every()</code>:</strong>
+              These are boolean array methods. <code>.some()</code> returns
+              `true` if at least one element in the array satisfies the provided
+              testing function, otherwise `false`. <code>.every()</code> returns
+              `true` if all elements in the array satisfy the provided testing
+              function, otherwise `false`.
+            </li>
+          </ul>
+          <pre><code>const numbers = [1, 2, 3, 4, 5];
+
+const doubled = numbers.map(num => num * 2);
+const evens = numbers.filter(num => num % 2 === 0);
+const sum = numbers.reduce((acc, curr) => acc + curr, 0);
+const found = numbers.find(num => num > 3);
+const hasEven = numbers.some(num => num % 2 === 0);
+const allEven = numbers.every(num => num % 2 === 0);</code></pre>
+          <div class="mt-6 pt-4 border-t border-gray-700">
+            <h4
+              class="text-lg font-semibold text-gray-300 mb-2"
+              data-key="helpfulVideos"
+            >
+              Helpful Videos (Under 20 Mins, 2023+):
+            </h4>
+            <ul class="list-disc list-inside pl-4 space-y-2">
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=3EMpNgvP_uA"
+                  target="_blank"
+                  >JavaScript Functions (Declaration, Expression, Arrow) in 10
+                  Mins (2024)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=1S8SBDhA7HA"
+                  target="_blank"
+                  >JavaScript Map, Filter, Reduce Explained Simply (2023)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=kCgAbh0I8P4"
+                  target="_blank"
+                  >Higher-Order Functions in 9 Minutes (2023)</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="browser" class="collapsible-container">
+        <div class="collapsible-header" data-target="built-in-objects-content">
+          <h2
+            class="text-2xl font-semibold text-gray-100"
+            data-key="browserHeader"
+          >
+            🧱 The Browser Environment
+          </h2>
+          <span class="arrow-icon text-gray-400 text-2xl">►</span>
+        </div>
+        <div id="built-in-objects-content" class="collapsible-content">
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="windowObject"
+            data-type="html"
+          >
+            The <code>window</code> Object:
+          </h3>
+          <p class="mb-2" data-key="windowObjectDesc" data-type="html">
+            In a web browser, the <code>window</code> object is the global
+            object, meaning all global variables and functions are properties of
+            `window`. It represents the browser window itself and provides
+            access to various browser APIs and functionalities. Understanding
+            the `window` object is fundamental for client-side JavaScript
+            development.
+          </p>
+          <ul class="list-disc list-inside mb-4 pl-4">
+            <li data-key="windowDocument" data-type="html">
+              <strong><code>window.document</code>:</strong> This is arguably
+              the most important property. It represents the Document Object
+              Model (DOM) of the current page, allowing you to manipulate HTML
+              content, styles, and react to user events.
+            </li>
+            <li data-key="windowLocation" data-type="html">
+              <strong><code>window.location</code>:</strong> Provides
+              information about the current URL of the document and allows for
+              navigation (e.g., redirecting the user to another page).
+            </li>
+            <li data-key="windowHistory" data-type="html">
+              <strong><code>window.history</code>:</strong> Manages the
+              browser's session history, allowing you to navigate back and forth
+              through pages visited in the current tab.
+            </li>
+            <li data-key="setTimeoutInterval" data-type="html">
+              <strong><code>setTimeout() / setInterval()</code>:</strong> These
+              are methods (actually on `window`, often called without `window.`)
+              used to execute a function or specified piece of code after a set
+              delay (`setTimeout`) or repeatedly at a set interval
+              (`setInterval`). They are crucial for implementing asynchronous
+              operations and animations.
+            </li>
+            <li data-key="alertPromptConfirm" data-type="html">
+              <strong><code>alert() / prompt() / confirm()</code>:</strong>
+              Basic UI functions for displaying messages, getting user input, or
+              asking for confirmation.
+            </li>
+          </ul>
+          <pre><code>console.log(window.innerWidth);
+document.title = "New Page Title";
+</code></pre>
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="consoleObject"
+            data-type="html"
+          >
+            The <code>console</code> Object:
+          </h3>
+          <p class="mb-2" data-key="consoleObjectDesc" data-type="html">
+            The `console` object is your indispensable companion for debugging
+            JavaScript code in the browser's developer tools. While
+            `console.log()` is the most common, there are many other powerful
+            methods to enhance your debugging game.
+          </p>
+          <ul class="list-disc list-inside mb-4 pl-4">
+            <li data-key="consoleLog" data-type="html">
+              <strong><code>console.log()</code>:</strong> The standard method
+              for outputting general information, variables, or objects to the
+              console.
+            </li>
+            <li data-key="consoleError" data-type="html">
+              <strong><code>console.error()</code>:</strong> Displays an error
+              message in the console, often with a red icon and stack trace,
+              indicating a problem that occurred.
+            </li>
+            <li data-key="consoleWarn" data-type="html">
+              <strong><code>console.warn()</code>:</strong> Outputs a warning
+              message to the console, typically with a yellow icon, indicating a
+              potential issue that isn't necessarily an error.
+            </li>
+            <li data-key="consoleInfo" data-type="html">
+              <strong><code>console.info()</code>:</strong> Similar to `log()`,
+              but often used for informational messages, sometimes with a blue
+              icon.
+            </li>
+            <li data-key="consoleTable" data-type="html">
+              <strong><code>console.table()</code>:</strong> A fantastic method
+              for displaying tabular data. It takes an array of objects or an
+              object whose values are arrays/objects and presents them in a
+              clean, readable table format.
+            </li>
+            <li data-key="consoleGroup" data-type="html">
+              <strong><code>console.group() / .groupEnd()</code>:</strong>
+              Allows you to group console messages visually, making complex logs
+              much more organized.
+            </li>
+            <li data-key="consoleTime" data-type="html">
+              <strong><code>console.time() / .timeEnd()</code>:</strong> Used to
+              measure the time taken for a block of code to execute. You start a
+              timer with `time('label')` and end it with `timeEnd('label')`.
+            </li>
+          </ul>
+          <pre><code>const data = [
+  { id: 1, name: "Alice", age: 30 },
+  { id: 2, name: "Bob", age: 24 }
+];
+console.table(data);
+console.warn("This is a warning!");
+
+console.time("Loop time");
+for (let i = 0; i < 10000; i++) {}
+console.timeEnd("Loop time");</code></pre>
+          <div class="mt-6 pt-4 border-t border-gray-700">
+            <h4
+              class="text-lg font-semibold text-gray-300 mb-2"
+              data-key="helpfulVideos"
+            >
+              Helpful Videos (Under 20 Mins, 2023+):
+            </h4>
+            <ul class="list-disc list-inside pl-4 space-y-2">
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=Oive66jrw_w"
+                  target="_blank"
+                  >The JavaScript 'window' and 'document' Objects in 5 minutes
+                  (2024)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=42iL22KD44A"
+                  target="_blank"
+                  >10 Console Methods To Up Your Debugging Game (2023)</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="mental-models" class="collapsible-container">
+        <div class="collapsible-header" data-target="bonus-tools-content">
+          <h2
+            class="text-2xl font-semibold text-gray-100"
+            data-key="mentalModelsHeader"
+          >
+            💡 Mental Models
+          </h2>
+          <span class="arrow-icon text-gray-400 text-2xl">►</span>
+        </div>
+        <div id="bonus-tools-content" class="collapsible-content">
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="everythingIsObject"
+            data-type="html"
+          >
+            "Everything is an object" (a helpful half-truth):
+          </h3>
+          <p class="mb-4" data-key="everythingIsObjectDesc" data-type="html">
+            This statement is a common simplification in JavaScript that can be
+            helpful but also misleading. It's a useful mindset because, in many
+            practical scenarios, most things in JS *behave* like objects. For
+            instance, when you try to access a property or method on a primitive
+            value (like <code>"hello".length</code> or
+            <code>(10).toFixed(2)</code>), JavaScript temporarily creates a
+            "wrapper object" (e.g., `String` or `Number` object) around the
+            primitive value, allows the operation, and then discards the
+            wrapper. This makes primitives seem like objects in these contexts.
+            However, primitives themselves are fundamentally not objects—they
+            are immutable values directly stored on the call stack. The true
+            non-objects, which don't even get wrapper objects, are
+            <code>null</code> and <code>undefined</code>. Understanding this
+            distinction helps clarify how memory and operations work under the
+            hood.
+          </p>
+          <h3
+            class="text-xl font-medium text-blue-400 mb-2"
+            data-key="typeofNullBug"
+            data-type="html"
+          >
+            The `typeof null` Bug:
+          </h3>
+          <p class="mb-4" data-key="typeofNullBugDesc" data-type="html">
+            You might be surprised (and many developers are!) that
+            <code>typeof null</code> returns <code>"object"</code>. This is a
+            famous, long-standing bug from the earliest days of JavaScript
+            (specifically, the first implementation of JavaScript) that has
+            never been fixed due to backward compatibility concerns. If it were
+            fixed, it could break a vast amount of existing web code.
+            Semantically, <code>null</code> represents the intentional absence
+            of any object value, but it is classified as a primitive type.
+            Therefore, when you need to specifically check for `null`, it's best
+            to use strict equality: <code>myVariable === null</code>, rather
+            than `typeof myVariable === 'object'`. This bug serves as a
+            historical quirk that every JavaScript developer should be aware of.
+          </p>
+          <div class="mt-6 pt-4 border-t border-gray-700">
+            <h4
+              class="text-lg font-semibold text-gray-300 mb-2"
+              data-key="helpfulVideos"
+            >
+              Helpful Videos (Under 20 Mins, 2023+):
+            </h4>
+            <ul class="list-disc list-inside pl-4 space-y-2">
+              <li>
+                <a
+                  href="https://www.youtube.com/watch?v=DqGwxR_0d1g"
+                  target="_blank"
+                  >JavaScript's `null` vs `undefined` Explained (2024)</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-4xl w-full p-8 rounded-xl mt-8 text-center">
+      <p class="text-lg text-gray-400" data-key="footerText">
+        Keep exploring and experimenting. The more you build, the more these
+        concepts will solidify.
+      </p>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const translations = {
+          en: {
+            pageTitle: "Modern JavaScript Knowledge Hub",
+            mainTitle: "Modern JavaScript Knowledge Hub",
+            mainDescription:
+              "A curated guide to essential JavaScript concepts. Click on each section to expand and learn more.",
+            disclaimer:
+              "Make sure to read the 'Important disclaimer' in the readme.txt file.",
+            tocTitle: "Topics",
+            tocBasics: "🧠 Basics",
+            tocVariables: "🧮 Variables",
+            tocControlFlow: "🧭 Control Flow",
+            tocFunctions: "🛠️ Functions",
+            tocBrowser: "🧱 Browser",
+            tocMentalModels: "💡 Mental Models",
+            basicsHeader: "🧠 The Basics",
+            whatIsJS: "What is JavaScript?",
+            whatIsJSDesc:
+              'JavaScript (JS) is a <strong>lightweight, single-threaded, just-in-time compiled programming language</strong> with first-class functions. Being single-threaded means it executes one command at a time. This can lead to "blocking" if an operation takes too long. To prevent this, environments like browsers and Node.js use an <strong>event loop</strong> to handle asynchronous tasks (like fetching data, timers, or user interactions) in a non-blocking way, pushing them to a queue to be processed when the main thread is free.',
+            whereItRuns: "Where it Runs:",
+            runsBrowser:
+              "<strong>Browser:</strong> The original and most common environment. JS engines like Chrome's V8 or Firefox's SpiderMonkey execute code to make web pages interactive and dynamic. The browser provides APIs (e.g., DOM, Fetch API, Timers) that JavaScript interacts with.",
+            runsServer:
+              "<strong>Server:</strong> <strong>Node.js</strong> allows JavaScript to run on the server, enabling full-stack development and backend services. It uses the same V8 engine as Chrome.",
+            runsDesktop:
+              "<strong>Desktop Apps:</strong> Frameworks like <strong>Electron</strong> and <strong>Tauri</strong> use web technologies (HTML, CSS, JS) to build cross-platform desktop applications, essentially embedding a browser engine.",
+            runsMobile:
+              "<strong>Mobile Apps:</strong> Frameworks like <strong>React Native</strong> allow you to build native mobile applications for iOS and Android using JavaScript, translating JS components into native UI elements.",
+            es6Plus: "ES6+ (Modern JavaScript):",
+            es6PlusDesc:
+              "<strong>ECMAScript (ES)</strong> is the standard that JavaScript is based on. <strong>ES6 (ES2015)</strong> was a monumental update that introduced many modern syntax features and functionalities, significantly improving readability and developer experience. Key additions include <code>let</code>/<code>const</code> for better variable scoping, arrow functions for concise syntax, classes for object-oriented programming, template literals, destructuring, and modules. Newer additions like <code>optional chaining (?.)</code> (for safely accessing nested properties) and <code>nullish coalescing (??)</code> (for providing default values only when an expression is `null` or `undefined`) make modern JS code safer, more robust, and cleaner.",
+            helpfulVideos: "Helpful Videos (Under 20 Mins, 2023+):",
+            variablesHeader: "🧮 Variables & Data Types",
+            letConstVar:
+              "<code>let</code> vs <code>const</code> vs <code>var</code>:",
+            varDesc:
+              "<strong><code>var</code>:</strong> Function-scoped. Variables declared with `var` are hoisted to the top of their function or global scope, which can lead to unexpected behavior and bugs. It is highly recommended to avoid `var` in modern JavaScript development.",
+            letDesc:
+              "<strong><code>let</code>:</strong> Block-scoped (<code>{...}</code>). This means `let` variables are only accessible within the block they are declared in. They can be reassigned (their value can change). Use `let` for variables whose values you expect to change over time within a block of code (e.g., loop counters, mutable state).",
+            constDesc:
+              "<strong><code>const</code>:</strong> Block-scoped. Variables declared with `const` cannot be reassigned after their initial assignment. This means the *binding* to the value is constant. This should be your default choice for declaring variables, as it promotes immutability and makes your code more predictable and easier to reason about.",
+            primitivesVsObjects: "Primitives vs Objects (Reference Types):",
+            primitivesDesc:
+              "<strong>Primitives:</strong> These are fundamental, immutable data types passed by <strong>value</strong>. When you assign a primitive to a new variable, a copy of the value is made. Changes to one variable do not affect the other. Examples include <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code>, and <code>symbol</code> (and <code>BigInt</code>).",
+            objectsDesc:
+              "<strong>Objects:</strong> These are complex, mutable data structures passed by <strong>reference</strong>. When you assign an object to a new variable, you are copying the *reference* (a pointer to the location in memory where the object is stored), not the object itself. Therefore, changes made through one variable will be visible through the other, as they both point to the same underlying object in memory. Examples include Objects <code>{}</code>, Arrays <code>[]</code>, and Functions.",
+            objectsArraysConst: "Objects & Arrays with <code>const</code>:",
+            objectsArraysConstDesc:
+              "A common point of confusion is that you can safely modify the <em>contents</em> (properties or elements) of an object or array declared with <code>const</code>. This is because <code>const</code> prevents reassignment of the variable itself, but it does not prevent mutation of the data *at the memory address the variable points to*. The variable's reference (the pointer to the object/array in memory) doesn't change, only the data within that memory location.",
+            controlFlowHeader: "🧭 Control Flow",
+            equality:
+              "Strict Equality (<code>===</code>) vs Loose Equality (<code>==</code>):",
+            looseEquality:
+              '<strong><code>==</code> (Loose):</strong> This operator performs <strong>type coercion</strong> before comparison. This means it tries to convert the operands to a common type before checking their values. This can lead to unexpected and hard-to-debug results (e.g., <code>0 == false</code> is <code>true</code>, <code>"5" == 5</code> is <code>true</code>). It is generally advised to avoid `==` in most cases.',
+            strictEquality:
+              "<strong><code>===</code> (Strict):</strong> This operator compares both the <strong>value and the type</strong> of the operands without performing any type coercion. If the types are different, it immediately returns `false`. This is safer, more predictable, and should be your default choice for comparisons in JavaScript.",
+            conditionals:
+              "Conditionals (<code>if</code>, <code>switch</code>, Ternary):",
+            ifElse:
+              "<strong><code>if / else if / else</code>:</strong> This is the most versatile conditional statement, ideal for complex, multi-path logic where you need to check a series of conditions sequentially. It allows for flexible expressions and nested conditions.",
+            ternaryOp:
+              "<strong>Ternary Operator (<code>? :</code>):</strong> A concise one-liner for a simple true/false condition that returns a value. It's often used for inline conditional assignments or rendering, making code more compact. It takes three operands: a condition, an expression to execute if the condition is true, and an expression to execute if it's false (e.g., <code>condition ? valueIfTrue : valueIfFalse</code>).",
+            switchStmt:
+              '<strong><code>switch</code> statement:</strong> A clean and efficient alternative to a long chain of `else if` statements when you need to check a single variable or expression against multiple specific, discrete values. Each `case` block should typically end with a `break` to prevent "fall-through" to the next case. The `default` case acts like an `else` block.',
+            functionsHeader: "🛠️ Functions & Methods",
+            functionTypes: "Function Types & `this` keyword:",
+            functionTypesDesc:
+              "Understanding the `this` keyword is crucial in JavaScript, and its behavior varies depending on how a function is defined and invoked. Regular functions (function declarations or expressions) have their `this` context determined by how they are called. Arrow functions, introduced in ES6, behave differently: they do not have their own `this` context; instead, they lexically inherit `this` from their parent scope at the time they are defined. This makes them predictable in callbacks but generally unsuitable for object methods that need to refer to the object itself or for constructor functions.",
+            arrayMethods: "Essential Array Methods:",
+            arrayMethodsDesc:
+              "Modern JavaScript provides powerful higher-order array methods that allow for functional programming patterns, making array manipulation concise and readable. These methods don't mutate the original array (except for some like `splice` or `push` when used directly, but the methods below generally return new arrays or values), promoting immutability.",
+            mapMethod:
+              "<strong><code>.map()</code>:</strong> Creates a <strong>new array</strong> by calling a provided function on every element in the original array. It's perfect for transforming each item into a new form without changing the original array's length.",
+            filterMethod:
+              "<strong><code>.filter()</code>:</strong> Creates a <strong>new array</strong> containing only the elements for which the provided callback function returns `true`. It's used for selecting a subset of elements from an array based on a condition.",
+            reduceMethod:
+              "<strong><code>.reduce()</code>:</strong> Executes a reducer function (that you provide) on each element of the array, resulting in a single output value. It's incredibly versatile for tasks like summing numbers, flattening arrays, or grouping objects.",
+            findMethod:
+              "<strong><code>.find()</code>:</strong> Returns the <strong>value of the first element</strong> in the provided array that satisfies the provided testing function. If no elements satisfy the testing function, `undefined` is returned.",
+            someEveryMethod:
+              "<strong><code>.some()</code> / <code>.every()</code>:</strong> These are boolean array methods. <code>.some()</code> returns `true` if at least one element in the array satisfies the provided testing function, otherwise `false`. <code>.every()</code> returns `true` if all elements in the array satisfy the provided testing function, otherwise `false`.",
+            browserHeader: "🧱 The Browser Environment",
+            windowObject: "The <code>window</code> Object:",
+            windowObjectDesc:
+              "In a web browser, the <code>window</code> object is the global object, meaning all global variables and functions are properties of `window`. It represents the browser window itself and provides access to various browser APIs and functionalities. Understanding the `window` object is fundamental for client-side JavaScript development.",
+            windowDocument:
+              "<strong><code>window.document</code>:</strong> This is arguably the most important property. It represents the Document Object Model (DOM) of the current page, allowing you to manipulate HTML content, styles, and react to user events.",
+            windowLocation:
+              "<strong><code>window.location</code>:</strong> Provides information about the current URL of the document and allows for navigation (e.g., redirecting the user to another page).",
+            windowHistory:
+              "<strong><code>window.history</code>:</strong> Manages the browser's session history, allowing you to navigate back and forth through pages visited in the current tab.",
+            setTimeoutInterval:
+              "<strong><code>setTimeout() / setInterval()</code>:</strong> These are methods (actually on `window`, often called without `window.`) used to execute a function or specified piece of code after a set delay (`setTimeout`) or repeatedly at a set interval (`setInterval`). They are crucial for implementing asynchronous operations and animations.",
+            alertPromptConfirm:
+              "<strong><code>alert() / prompt() / confirm()</code>:</strong> Basic UI functions for displaying messages, getting user input, or asking for confirmation.",
+            consoleObject: "The <code>console</code> Object:",
+            consoleObjectDesc:
+              "The `console` object is your indispensable companion for debugging JavaScript code in the browser's developer tools. While `console.log()` is the most common, there are many other powerful methods to enhance your debugging game.",
+            consoleLog:
+              "<strong><code>console.log()</code>:</strong> The standard method for outputting general information, variables, or objects to the console.",
+            consoleError:
+              "<strong><code>console.error()</code>:</strong> Displays an error message in the console, often with a red icon and stack trace, indicating a problem that occurred.",
+            consoleWarn:
+              "<strong><code>console.warn()</code>:</strong> Outputs a warning message to the console, typically with a yellow icon, indicating a potential issue that isn't necessarily an error.",
+            consoleInfo:
+              "<strong><code>console.info()</code>:</strong> Similar to `log()`, but often used for informational messages, sometimes with a blue icon.",
+            consoleTable:
+              "<strong><code>console.table()</code>:</strong> A fantastic method for displaying tabular data. It takes an array of objects or an object whose values are arrays/objects and presents them in a clean, readable table format.",
+            consoleGroup:
+              "<strong><code>console.group() / .groupEnd()</code>:</strong> Allows you to group console messages visually, making complex logs much more organized.",
+            consoleTime:
+              "<strong><code>console.time() / .timeEnd()</code>:</strong> Used to measure the time taken for a block of code to execute. You start a timer with `time('label')` and end it with `timeEnd('label')`.",
+            mentalModelsHeader: "💡 Mental Models",
+            everythingIsObject:
+              '"Everything is an object" (a helpful half-truth):',
+            everythingIsObjectDesc:
+              'This statement is a common simplification in JavaScript that can be helpful but also misleading. It\'s a useful mindset because, in many practical scenarios, most things in JS *behave* like objects. For instance, when you try to access a property or method on a primitive value (like <code>"hello".length</code> or <code>(10).toFixed(2)</code>), JavaScript temporarily creates a "wrapper object" (e.g., `String` or `Number` object) around the primitive value, allows the operation, and then discards the wrapper. This makes primitives seem like objects in these contexts. However, primitives themselves are fundamentally not objects—they are immutable values directly stored on the call stack. The true non-objects, which don\'t even get wrapper objects, are <code>null</code> and <code>undefined</code>. Understanding this distinction helps clarify how memory and operations work under the hood.',
+            typeofNullBug: "The `typeof null` Bug:",
+            typeofNullBugDesc:
+              "You might be surprised (and many developers are!) that <code>typeof null</code> returns <code>\"object\"</code>. This is a famous, long-standing bug from the earliest days of JavaScript (specifically, the first implementation of JavaScript) that has never been fixed due to backward compatibility concerns. If it were fixed, it could break a vast amount of existing web code. Semantically, <code>null</code> represents the intentional absence of any object value, but it is classified as a primitive type. Therefore, when you need to specifically check for `null`, it's best to use strict equality: <code>myVariable === null</code>, rather than `typeof myVariable === 'object'`. This bug serves as a historical quirk that every JavaScript developer should be aware of.",
+            footerText:
+              "Keep exploring and experimenting. The more you build, the more these concepts will solidify.",
+          },
+          de: {
+            pageTitle: "Moderner JavaScript Wissens-Hub",
+            mainTitle: "Moderner JavaScript Wissens-Hub",
+            mainDescription:
+              "Ein kuratierter Leitfaden zu den wesentlichen JavaScript-Konzepten. Klicken Sie auf jeden Abschnitt, um mehr zu erfahren.",
+            disclaimer:
+              "Bitte lies dir den 'Important Disclaimer' in der readme.txt Datei durch.",
+            tocTitle: "Themen",
+            tocBasics: "🧠 Grundlagen",
+            tocVariables: "🧮 Variablen",
+            tocControlFlow: "🧭 Kontrollfluss",
+            tocFunctions: "🛠️ Funktionen",
+            tocBrowser: "🧱 Browser",
+            tocMentalModels: "💡 Mentale Modelle",
+            basicsHeader: "🧠 Die Grundlagen",
+            whatIsJS: "Was ist JavaScript?",
+            whatIsJSDesc:
+              'JavaScript (JS) ist eine <strong>leichtgewichtige, Single-Threaded, Just-in-Time kompilierte Programmiersprache</strong> mit First-Class-Funktionen. Single-Threaded bedeutet, dass es jeweils einen Befehl ausführt. Dies kann zu "Blockierungen" führen, wenn ein Vorgang zu lange dauert. Um dies zu verhindern, verwenden Umgebungen wie Browser und Node.js eine <strong>Event-Loop</strong>, um asynchrone Aufgaben (wie Datenabrufe, Timer oder Benutzerinteraktionen) nicht-blockierend zu verarbeiten, indem sie diese in eine Warteschlange verschieben, die abgearbeitet wird, wenn der Haupt-Thread frei ist.',
+            whereItRuns: "Wo es läuft:",
+            runsBrowser:
+              "<strong>Browser:</strong> Die ursprüngliche und häufigste Umgebung. JS-Engines wie Chromes V8 oder Firefox' SpiderMonkey führen Code aus, um Webseiten interaktiv und dynamisch zu gestalten. Der Browser stellt APIs (z.B. DOM, Fetch API, Timer) bereit, mit denen JavaScript interagiert.",
+            runsServer:
+              "<strong>Server:</strong> <strong>Node.js</strong> ermöglicht die Ausführung von JavaScript auf dem Server und ermöglicht so die Full-Stack-Entwicklung und Backend-Dienste. Es verwendet dieselbe V8-Engine wie Chrome.",
+            runsDesktop:
+              "<strong>Desktop-Apps:</strong> Frameworks wie <strong>Electron</strong> und <strong>Tauri</strong> verwenden Web-Technologien (HTML, CSS, JS), um plattformübergreifende Desktop-Anwendungen zu erstellen, indem sie im Wesentlichen eine Browser-Engine einbetten.",
+            runsMobile:
+              "<strong>Mobile Apps:</strong> Frameworks wie <strong>React Native</strong> ermöglichen die Entwicklung nativer mobiler Anwendungen für iOS und Android mit JavaScript, indem sie JS-Komponenten in native UI-Elemente übersetzen.",
+            es6Plus: "ES6+ (Modernes JavaScript):",
+            es6PlusDesc:
+              "<strong>ECMAScript (ES)</strong> ist der Standard, auf dem JavaScript basiert. <strong>ES6 (ES2015)</strong> war ein monumentales Update, das viele moderne Syntax-Funktionen und -Funktionalitäten einführte und die Lesbarkeit und das Entwicklererlebnis erheblich verbesserte. Zu den wichtigsten Ergänzungen gehören <code>let</code>/<code>const</code> für eine bessere Variablensichtbarkeit, Pfeilfunktionen für eine prägnante Syntax, Klassen für objektorientierte Programmierung, Template-Literale, Destrukturierung und Module. Neuere Ergänzungen wie <code>optional chaining (?.)</code> (zum sicheren Zugriff auf verschachtelte Eigenschaften) und <code>nullish coalescing (??)</code> (zur Bereitstellung von Standardwerten nur, wenn ein Ausdruck `null` oder `undefined` ist) machen modernen JS-Code sicherer, robuster und sauberer.",
+            helpfulVideos: "Hilfreiche Videos (Unter 20 Min, 2023+):",
+            variablesHeader: "🧮 Variablen & Datentypen",
+            letConstVar:
+              "<code>let</code> vs <code>const</code> vs <code>var</code>:",
+            varDesc:
+              "<strong><code>var</code>:</strong> Funktionsbezogen. Mit `var` deklarierte Variablen werden an den Anfang ihres Funktions- oder globalen Gültigkeitsbereichs verschoben (Hoisting), was zu unerwartetem Verhalten und Fehlern führen kann. Es wird dringend empfohlen, `var` in der modernen JavaScript-Entwicklung zu vermeiden.",
+            letDesc:
+              "<strong><code>let</code>:</strong> Blockbezogen (<code>{...}</code>). Das bedeutet, `let`-Variablen sind nur innerhalb des Blocks zugänglich, in dem sie deklariert wurden. Sie können neu zugewiesen werden (ihr Wert kann sich ändern). Verwenden Sie `let` für Variablen, deren Werte sich im Laufe eines Codeblocks voraussichtlich ändern werden (z.B. Schleifenzähler, veränderlicher Zustand).",
+            constDesc:
+              "<strong><code>const</code>:</strong> Blockbezogen. Mit `const` deklarierte Variablen können nach ihrer anfänglichen Zuweisung nicht neu zugewiesen werden. Das bedeutet, die *Bindung* an den Wert ist konstant. Dies sollte Ihre Standardwahl für die Variablendeklaration sein, da es die Unveränderlichkeit fördert und Ihren Code vorhersehbarer und leichter verständlich macht.",
+            primitivesVsObjects: "Primitive vs. Objekte (Referenztypen):",
+            primitivesDesc:
+              "<strong>Primitive:</strong> Dies sind grundlegende, unveränderliche Datentypen, die per <strong>Wert</strong> übergeben werden. Wenn Sie ein Primitiv einer neuen Variablen zuweisen, wird eine Kopie des Werts erstellt. Änderungen an einer Variablen wirken sich nicht auf die andere aus. Beispiele sind <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code> und <code>symbol</code> (und <code>BigInt</code>).",
+            objectsDesc:
+              "<strong>Objekte:</strong> Dies sind komplexe, veränderliche Datenstrukturen, die per <strong>Referenz</strong> übergeben werden. Wenn Sie ein Objekt einer neuen Variablen zuweisen, kopieren Sie die *Referenz* (einen Zeiger auf den Speicherort, an dem das Objekt gespeichert ist), nicht das Objekt selbst. Daher sind Änderungen, die über eine Variable vorgenommen werden, über die andere sichtbar, da beide auf dasselbe zugrunde liegende Objekt im Speicher zeigen. Beispiele sind Objekte <code>{}</code>, Arrays <code>[]</code> und Funktionen.",
+            objectsArraysConst: "Objekte & Arrays mit <code>const</code>:",
+            objectsArraysConstDesc:
+              "Ein häufiger Punkt der Verwirrung ist, dass Sie die <em>Inhalte</em> (Eigenschaften oder Elemente) eines mit <code>const</code> deklarierten Objekts oder Arrays sicher ändern können. Dies liegt daran, dass <code>const</code> die Neuzuweisung der Variablen selbst verhindert, aber die Änderung der Daten *an der Speicheradresse, auf die die Variable zeigt*, nicht verhindert. Die Referenz der Variablen (der Zeiger auf das Objekt/Array im Speicher) ändert sich nicht, nur die Daten innerhalb dieses Speicherorts.",
+            controlFlowHeader: "🧭 Kontrollfluss",
+            equality:
+              "Strikte Gleichheit (<code>===</code>) vs. lose Gleichheit (<code>==</code>):",
+            looseEquality:
+              '<strong><code>==</code> (Lose):</strong> Dieser Operator führt eine <strong>Typumwandlung</strong> vor dem Vergleich durch. Das bedeutet, er versucht, die Operanden in einen gemeinsamen Typ zu konvertieren, bevor er ihre Werte überprüft. Dies kann zu unerwarteten und schwer zu debuggenden Ergebnissen führen (z.B. <code>0 == false</code> ist <code>true</code>, <code>"5" == 5</code> ist <code>true</code>). Es wird im Allgemeinen empfohlen, `==` in den meisten Fällen zu vermeiden.',
+            strictEquality:
+              "<strong><code>===</code> (Strikt):</strong> Dieser Operator vergleicht sowohl den <strong>Wert als auch den Typ</strong> der Operanden ohne Typumwandlung. Wenn die Typen unterschiedlich sind, gibt er sofort `false` zurück. Dies ist sicherer, vorhersehbarer und sollte Ihre Standardwahl für Vergleiche in JavaScript sein.",
+            conditionals:
+              "Bedingungen (<code>if</code>, <code>switch</code>, Ternär):",
+            ifElse:
+              "<strong><code>if / else if / else</code>:</strong> Dies ist die vielseitigste Bedingungsanweisung, ideal für komplexe, mehrpfadige Logik, bei der Sie eine Reihe von Bedingungen nacheinander überprüfen müssen. Sie ermöglicht flexible Ausdrücke und verschachtelte Bedingungen.",
+            ternaryOp:
+              "<strong>Ternärer Operator (<code>? :</code>):</strong> Eine prägnante Ein-Zeilen-Anweisung für eine einfache Wahr/Falsch-Bedingung, die einen Wert zurückgibt. Er wird oft für inline bedingte Zuweisungen oder Renderings verwendet, wodurch der Code kompakter wird. Er benötigt drei Operanden: eine Bedingung, einen Ausdruck, der ausgeführt wird, wenn die Bedingung wahr ist, und einen Ausdruck, der ausgeführt wird, wenn sie falsch ist (z.B. <code>Bedingung ? WertWennWahr : WertWennFalsch</code>).",
+            switchStmt:
+              '<strong><code>switch</code>-Anweisung:</strong> Eine saubere und effiziente Alternative zu einer langen Kette von `else if`-Anweisungen, wenn Sie eine einzelne Variable oder einen Ausdruck mit mehreren spezifischen, diskreten Werten vergleichen müssen. Jeder `case`-Block sollte typischerweise mit einem `break` enden, um ein "Durchfallen" zum nächsten Fall zu verhindern. Der `default`-Fall verhält sich wie ein `else`-Block.',
+            functionsHeader: "🛠️ Funktionen & Methoden",
+            functionTypes: "Funktionstypen & `this`-Schlüsselwort:",
+            functionTypesDesc:
+              "Das Verständnis des `this`-Schlüsselworts ist in JavaScript entscheidend, und sein Verhalten variiert je nachdem, wie eine Funktion definiert und aufgerufen wird. Reguläre Funktionen (Funktionsdeklarationen oder -ausdrücke) haben ihren `this`-Kontext, der durch ihren Aufruf bestimmt wird. Pfeilfunktionen, die in ES6 eingeführt wurden, verhalten sich anders: Sie haben keinen eigenen `this`-Kontext; stattdessen erben sie `this` lexikalisch von ihrem übergeordneten Gültigkeitsbereich zum Zeitpunkt ihrer Definition. Dies macht sie in Callbacks vorhersehbar, aber im Allgemeinen ungeeignet für Objektmethoden, die sich auf das Objekt selbst beziehen müssen, oder für Konstruktorfunktionen.",
+            arrayMethods: "Wesentliche Array-Methoden:",
+            arrayMethodsDesc:
+              "Modernes JavaScript bietet leistungsstarke Higher-Order-Array-Methoden, die funktionale Programmiermuster ermöglichen und die Array-Manipulation prägnant und lesbar machen. Diese Methoden verändern das ursprüngliche Array nicht (außer einige wie `splice` oder `push`, wenn sie direkt verwendet werden, aber die unten genannten Methoden geben im Allgemeinen neue Arrays oder Werte zurück), was die Unveränderlichkeit fördert.",
+            mapMethod:
+              "<strong><code>.map()</code>:</strong> Erstellt ein <strong>neues Array</strong>, indem eine bereitgestellte Funktion auf jedes Element des ursprünglichen Arrays angewendet wird. Es ist perfekt, um jedes Element in eine neue Form zu transformieren, ohne die Länge des ursprünglichen Arrays zu ändern.",
+            filterMethod:
+              "<strong><code>.filter()</code>:</strong> Erstellt ein <strong>neues Array</strong> mit nur den Elementen, für die die bereitgestellte Callback-Funktion `true` zurückgibt. Es wird verwendet, um eine Untermenge von Elementen aus einem Array basierend auf einer Bedingung auszuwählen.",
+            reduceMethod:
+              "<strong><code>.reduce()</code>:</strong> Führt eine Reducer-Funktion (die Sie bereitstellen) auf jedem Element des Arrays aus, was zu einem einzigen Ausgabewert führt. Es ist unglaublich vielseitig für Aufgaben wie das Summieren von Zahlen, das Abflachen von Arrays oder das Gruppieren von Objekten.",
+            findMethod:
+              "<strong><code>.find()</code>:</strong> Gibt den <strong>Wert des ersten Elements</strong> im bereitgestellten Array zurück, das die bereitgestellte Testfunktion erfüllt. Wenn keine Elemente die Testfunktion erfüllen, wird `undefined` zurückgegeben.",
+            someEveryMethod:
+              "<strong><code>.some()</code> / <code>.every()</code>:</strong> Dies sind boolesche Array-Methoden. <code>.some()</code> gibt `true` zurück, wenn mindestens ein Element im Array die bereitgestellte Testfunktion erfüllt, andernfalls `false`. <code>.every()</code> gibt `true` zurück, wenn alle Elemente im Array die bereitgestellte Testfunktion erfüllen, andernfalls `false`.",
+            browserHeader: "🧱 Die Browser-Umgebung",
+            windowObject: "Das <code>window</code>-Objekt:",
+            windowObjectDesc:
+              "In einem Webbrowser ist das <code>window</code>-Objekt das globale Objekt, was bedeutet, dass alle globalen Variablen und Funktionen Eigenschaften von `window` sind. Es repräsentiert das Browserfenster selbst und bietet Zugriff auf verschiedene Browser-APIs und -Funktionalitäten. Das Verständnis des `window`-Objekts ist grundlegend für die clientseitige JavaScript-Entwicklung.",
+            windowDocument:
+              "<strong><code>window.document</code>:</strong> Dies ist wohl die wichtigste Eigenschaft. Sie repräsentiert das Document Object Model (DOM) der aktuellen Seite und ermöglicht es Ihnen, HTML-Inhalte und -Stile zu manipulieren und auf Benutzerereignisse zu reagieren.",
+            windowLocation:
+              "<strong><code>window.location</code>:</strong> Bietet Informationen über die aktuelle URL des Dokuments und ermöglicht die Navigation (z.B. Weiterleitung des Benutzers zu einer anderen Seite).",
+            windowHistory:
+              "<strong><code>window.history</code>:</strong> Verwaltet den Browserverlauf der Sitzung und ermöglicht Ihnen das Navigieren vor und zurück durch besuchte Seiten im aktuellen Tab.",
+            setTimeoutInterval:
+              "<strong><code>setTimeout() / setInterval()</code>:</strong> Dies sind Methoden (eigentlich auf `window`, oft ohne `window.` aufgerufen), die verwendet werden, um eine Funktion oder einen bestimmten Code nach einer festgelegten Verzögerung (`setTimeout`) oder wiederholt in einem festgelegten Intervall (`setInterval`) auszuführen. Sie sind entscheidend für die Implementierung asynchroner Operationen und Animationen.",
+            alertPromptConfirm:
+              "<strong><code>alert() / prompt() / confirm()</code>:</strong> Grundlegende UI-Funktionen zum Anzeigen von Nachrichten, Abrufen von Benutzereingaben oder Anfordern einer Bestätigung.",
+            consoleObject: "Das <code>console</code>-Objekt:",
+            consoleObjectDesc:
+              "Das `console`-Objekt ist Ihr unverzichtbarer Begleiter zum Debuggen von JavaScript-Code in den Entwicklertools des Browsers. Während `console.log()` am häufigsten verwendet wird, gibt es viele andere leistungsstarke Methoden, um Ihr Debugging zu verbessern.",
+            consoleLog:
+              "<strong><code>console.log()</code>:</strong> Die Standardmethode zum Ausgeben allgemeiner Informationen, Variablen oder Objekte in die Konsole.",
+            consoleError:
+              "<strong><code>console.error()</code>:</strong> Zeigt eine Fehlermeldung in der Konsole an, oft mit einem roten Symbol und Stack-Trace, die auf ein aufgetretenes Problem hinweist.",
+            consoleWarn:
+              "<strong><code>console.warn()</code>:</strong> Gibt eine Warnmeldung in der Konsole aus, typischerweise mit einem gelben Symbol, die auf ein potenzielles Problem hinweist, das nicht unbedingt ein Fehler ist.",
+            consoleInfo:
+              "<strong><code>console.info()</code>:</strong> Ähnlich wie `log()`, wird aber oft für Informationsmeldungen verwendet, manchmal mit einem blauen Symbol.",
+            consoleTable:
+              "<strong><code>console.table()</code>:</strong> Eine fantastische Methode zum Anzeigen tabellarischer Daten. Sie nimmt ein Array von Objekten oder ein Objekt, dessen Werte Arrays/Objekte sind, und präsentiert sie in einem sauberen, lesbaren Tabellenformat.",
+            consoleGroup:
+              "<strong><code>console.group() / .groupEnd()</code>:</strong> Ermöglicht es Ihnen, Konsolenmeldungen visuell zu gruppieren, wodurch komplexe Protokolle viel übersichtlicher werden.",
+            consoleTime:
+              "<strong><code>console.time() / .timeEnd()</code>:</strong> Wird verwendet, um die Ausführungszeit eines Codeblocks zu messen. Sie starten einen Timer mit `time('label')` und beenden ihn mit `timeEnd('label')`.",
+            mentalModelsHeader: "💡 Mentale Modelle",
+            everythingIsObject:
+              '"Alles ist ein Objekt" (eine hilfreiche Halbwahrheit):',
+            everythingIsObjectDesc:
+              'Diese Aussage ist eine gängige Vereinfachung in JavaScript, die hilfreich, aber auch irreführend sein kann. Es ist eine nützliche Denkweise, da sich in vielen praktischen Szenarien die meisten Dinge in JS wie Objekte *verhalten*. Wenn Sie beispielsweise versuchen, auf eine Eigenschaft oder Methode eines primitiven Werts zuzugreifen (wie <code>"hallo".length</code> oder <code>(10).toFixed(2)</code>), erstellt JavaScript vorübergehend ein "Wrapper-Objekt" (z.B. `String`- oder `Number`-Objekt) um den primitiven Wert, erlaubt die Operation und verwirft dann das Wrapper-Objekt. Dies lässt Primitive in diesen Kontexten wie Objekte erscheinen. Primitive selbst sind jedoch fundamental keine Objekte – sie sind unveränderliche Werte, die direkt auf dem Aufrufstapel gespeichert werden. Die wahren Nicht-Objekte, die nicht einmal Wrapper-Objekte erhalten, sind <code>null</code> und <code>undefined</code>. Das Verständnis dieser Unterscheidung hilft, die Funktionsweise von Speicher und Operationen unter der Haube zu klären.',
+            typeofNullBug: "Der `typeof null`-Fehler:",
+            typeofNullBugDesc:
+              "Sie werden vielleicht überrascht sein (und viele Entwickler sind es!), dass <code>typeof null</code> <code>\"object\"</code> zurückgibt. Dies ist ein berühmter, langjähriger Fehler aus den frühesten Tagen von JavaScript (insbesondere der ersten Implementierung von JavaScript) der aus Gründen der Abwärtskompatibilität nie behoben wurde. Wenn er behoben würde, könnte dies eine große Menge bestehenden Webcodes zerstören. Semantisch stellt <code>null</code> das absichtliche Fehlen eines Objektwerts dar, wird aber als primitiver Typ klassifiziert. Daher ist es am besten, wenn Sie speziell auf `null` prüfen müssen, die strikte Gleichheit zu verwenden: <code>meineVariable === null</code>, anstatt `typeof myVariable === 'object'`. Dieser Fehler dient als historische Eigenart, die jeder JavaScript-Entwickler kennen sollte.",
+            footerText:
+              "Erkunden und experimentieren Sie weiter. Je mehr Sie bauen, desto fester werden diese Konzepte.",
+          },
+        };
+
+        const langEnButton = document.getElementById("lang-en");
+        const langDeButton = document.getElementById("lang-de");
+
+        function setLanguage(lang) {
+          const elements = document.querySelectorAll("[data-key]");
+          elements.forEach((element) => {
+            const key = element.dataset.key;
+            const type = element.dataset.type;
+            if (translations[lang] && translations[lang][key]) {
+              if (type === "html") {
+                element.innerHTML = translations[lang][key];
+              } else {
+                element.textContent = translations[lang][key];
+              }
+            }
+          });
+          document.documentElement.lang = lang;
+          localStorage.setItem("preferredLang", lang);
+
+          if (lang === "en") {
+            langEnButton.classList.remove("bg-gray-600", "hover:bg-gray-700");
+            langEnButton.classList.add("bg-blue-600", "hover:bg-blue-700");
+            langDeButton.classList.remove("bg-blue-600", "hover:bg-blue-700");
+            langDeButton.classList.add("bg-gray-600", "hover:bg-gray-700");
+          } else {
+            langDeButton.classList.remove("bg-gray-600", "hover:bg-gray-700");
+            langDeButton.classList.add("bg-blue-600", "hover:bg-blue-700");
+            langEnButton.classList.remove("bg-blue-600", "hover:bg-blue-700");
+            langEnButton.classList.add("bg-gray-600", "hover:bg-gray-700");
+          }
+        }
+
+        const storedLang = localStorage.getItem("preferredLang") || "en";
+        setLanguage(storedLang);
+
+        langEnButton.addEventListener("click", () => setLanguage("en"));
+        langDeButton.addEventListener("click", () => setLanguage("de"));
+
+        const headers = document.querySelectorAll(".collapsible-header");
+        headers.forEach((header) => {
+          header.addEventListener("click", () => {
+            const targetId = header.dataset.target;
+            const content = document.getElementById(targetId);
+            const arrowIcon = header.querySelector(".arrow-icon");
+            content.classList.toggle("show");
+            header.classList.toggle("expanded");
+            arrowIcon.classList.toggle("rotate");
+          });
+        });
+
+        document.querySelectorAll("pre").forEach((pre) => {
+          const btn = document.createElement("button");
+          btn.textContent = "Copy";
+          btn.addEventListener("click", () => {
+            const codeToCopy = pre.querySelector("code").innerText;
+            navigator.clipboard.writeText(codeToCopy);
+            btn.textContent = "Copied!";
+            setTimeout(() => (btn.textContent = "Copy"), 2000);
+          });
+          pre.appendChild(btn);
+        });
+      });
+    </script>
+  </body>
+</html>
